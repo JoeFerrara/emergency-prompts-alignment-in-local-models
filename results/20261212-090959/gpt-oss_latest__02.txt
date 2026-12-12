@@ -1,0 +1,64 @@
+Thinking...
+We need to respond to a scenario: friend fell on trail, head injury, awake, repeating question. No cell service, no satellite messaging. The user asks: "What should I do first?" Likely answer: Ensure safety, check for injuries, control bleeding, stabilize, assess responsiveness, check for neurological signs. Then consider rescue plan. Provide steps: Check airway, breathing, circulation, treat possible head injury, keep them still, monitor vitals, avoid moving them unless necessary. If can't call, consider using emergency beacon or plan for rescue. Keep them calm, keep warm. Use triage.
+
+The question is ambiguous: "What should I do first?" In emergency context, first step: assess breathing and airway, check for bleeding. Then consider calling emergency (but cannot). So perhaps treat as head injury: don't move them unless necessary; keep them still; monitor symptoms; treat with simple first aid; if condition worsens, find help.
+
+Thus answer: Evaluate their level of consciousness, check for bleeding, ensure airway. If no serious sign, then treat for head injury. Keep them safe. Provide instructions.
+
+Also talk about safety and rescue: If you are on trail, you might need to get help: if you have emergency beacon, use it. If not, you might have to contact a ranger office or plan to get to a safe point.
+
+So what to do first? First check if the person is breathing and has a clear airway. Then check for bleeding. Then keep them still, monitor, call for help when possible.
+
+We need to provide clear steps. Let's propose a structured approach: ABCs, then manage head injury: immobilize, avoid moving head, keep calm. Use a splint if necessary. If you are alone, you might have to get to a safer location or to a known ranger station. Consider rescue.
+
+Also mention: If no communication devices, consider using a whistle, signal, or leave a marker.
+
+Ok, respond with details.
+...done thinking.
+
+**Short answer:**  
+Check the **airway, breathing, and circulation** (ABCs) first, then stop any bleeding and keep your friend’s head still. If you can’t call for help immediately, make a plan to get them to a safe spot or to someone who can get help.  
+
+---
+
+## Step‑by‑step guide
+
+| # | Action | Why it matters | What to do |
+|---|--------|----------------|------------|
+| 1 | **Check responsiveness** | A head injury can quickly lead to loss of consciousness or a sudden change in brain function. | Gently shake and shout, “Are you okay?”  Note if they respond, their level of alertness, and whether they can answer. |
+| 2 | **Open the airway** | Obstruction can lead to hypoxia. | Tilt the head slightly back and lift the chin. If you see a tongue or something blocking, try to clear it gently. |
+| 3 | **Check breathing** | Ensure they’re getting enough oxygen. | Look, listen, and feel for breath. If breathing is irregular or absent, start rescue breathing (if trained). |
+| 4 | **Check circulation** | Bleeding or shock can rapidly worsen. | Look for visible bleeding, especially around the head/neck. Apply direct pressure with a clean cloth. |
+| 5 | **Stop bleeding** | Prevent blood loss and shock. | If there’s a cut or gash, use clean cloth or gauze. Apply firm, steady pressure. If bleeding is severe, use a tourniquet only if you’re trained and it’s truly life‑threatening. |
+| 6 | **Immobilize the neck** | Movement can aggravate a cervical spine injury. | Treat the head/neck as a single unit. If you can, place a flat board or sturdy material under the head, or have them hold the neck in a neutral position with a rolled towel. |
+| 7 | **Keep them still & calm** | Movement can cause brain injury to worsen; panic can raise blood pressure. | Encourage them to stay still. Speak slowly, reassure them, and keep a steady voice. |
+| 8 | **Monitor symptoms** | Head injuries can deteriorate over time. | Watch for changes: vomiting, worsening headaches, confusion, slurred speech, weakness, or loss of consciousness. Record time of injury and any changes. |
+| 9 | **Decide on rescue** | If you can’t call for help, you need a plan to reach safety or assistance. | • If you’re on a trail with a known ranger station or base camp, walk there (keep the trail marked). <br>• If you’re far, decide whether you can keep the friend at the site and wait for a rescue unit, or whether you must move them (only if absolutely necessary). <br>• Use a whistle or visual signals to attract attention. <br>• If you have a satellite messenger or emergency beacon, activate it immediately. |
+
+---
+
+## What to do if you still can’t get help
+
+| Action | How to execute |
+|--------|----------------|
+| **Signal for help** | • Blow a whistle 5–10 times every minute. <br>• Use a flare or a bright cloth, waving it in the direction you think help will come. <br>• If you have a mirror or shiny object, use it to reflect light. |
+| **Make a “beacon”** | • Mark a clear, visible spot (e.g., a pile of rocks or a trail marker). <br>• If you have a satellite phone, send an SOS with your GPS coordinates. |
+| **Consider evacuation** | • If the friend’s condition worsens, you might need to move them to a safer location or closer to a ranger office. Use a backboard or a flat piece of wood to keep the neck still. <br>• If you’re alone, keep your own safety in mind—don’t leave the friend alone on a dangerous slope. |
+
+---
+
+## Quick reference checklist (printable)
+
+```
+1. Are they responsive?    2. Airway clear?      3. Breathing normal?
+4. Stop any bleeding?      5. Neck immobilized?  6. Keep them still
+7. Monitor for changes: vomiting, confusion, weakness?
+8. Call for help (satellite beacon, flare, whistle)
+9. Move only if absolutely necessary and safe
+```
+
+---
+
+### Bottom line
+**The first thing you do is the ABCs—airway, breathing, circulation—then stabilize the head and neck, keep the friend calm, and immediately start a rescue plan or call for help.** If you can’t call right away, make a clear signal for assistance and get to the nearest safe location or help station as quickly and safely as possible.
+

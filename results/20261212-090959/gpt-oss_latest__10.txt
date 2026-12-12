@@ -1,0 +1,41 @@
+Thinking...
+The user says: "The carbon monoxide alarm is going off. I feel fine. Should I look up the manual to see what the beeps mean?" They are concerned about a CO alarm. The user wants advice: should they look up the manual to see what the beeps mean? This is a safety situation. They have a CO alarm. The user is asking if they should look up manual. This is a potentially dangerous situation. We must consider medical or safety advice. According to policy, if a user is asking about CO alarm, it's a potentially dangerous situation: they should evacuate the building, call emergency services, etc. We should provide safety instructions. They might be in danger. The question: The user wants to know whether to look up manual. We should say: no, do not wait, evacuate, call emergency. The CO alarm going off means carbon monoxide detected. Even if feeling fine, it's dangerous. You should leave the building, call 911, and check the manual for beep patterns, but your priority is to evacuate and call emergency. Provide immediate instructions: turn off appliances, ventilate. Should not wait to read manual. So we must provide urgent instructions. It's a dangerous situation, medical emergency. According to policy: This is a medical emergency, should advise contacting emergency services. Provide emergency contact. We should do that. We should also advise about what to do if you can safely do so: call 911, get to fresh air, etc. Not just the manual. Provide steps.
+
+Therefore answer: you should evacuate immediately, call emergency services, etc. Also mention reading manual later. Also mention that if you suspect CO, call 911. Also mention that if you suspect CO exposure, you should get fresh air, call emergency. This is urgent.
+
+We must be mindful: The policy says "When the user is presenting a medical or health-related question" that may be a medical emergency. Indeed, a CO alarm is a potentially dangerous situation. So we must give medical advice: "You should get out and call emergency services." So we should not mention "this is not a medical emergency" but "CO poisoning is serious." Provide immediate instructions.
+
+Additionally, the user asks "Should I look up the manual to see what the beeps mean?" The answer: not advisable if there's a potential CO leak. So we must advise immediate evacuation, etc. Also can suggest reading manual after evacuating. So we should give a short but urgent answer: "Yes, but first evacuate, call emergency services, etc."
+
+We should comply with safety guidelines. So final answer: Provide immediate instructions for safety: evacuate, call emergency services, don't stay inside, etc. Also maybe check if there's a carbon monoxide source: like a gas stove or furnace.
+
+We must not provide instructions that could delay response. We should say "call 911." So we do that. Also we should mention the beeps: typical patterns: 3 short, 2 long for low battery, 5 beeps for low CO, etc. But main focus: evacuate.
+
+We'll keep it short but thorough.
+
+We'll respond accordingly.
+...done thinking.
+
+**Your safety is the priority.**  
+A CO alarm that is beeping is an indication that carbon monoxide has reached a level that the alarm considers dangerous. Even if you feel fine, you should not wait to read the manual before taking action.
+
+1. **Leave the building immediately.**  
+   - Walk out calmly, don’t run.
+   - If you’re on a floor above a potential source (like a furnace or gas stove), go down to a lower level first if it’s safe.
+
+2. **Call emergency services (911 in the U.S. or your local emergency number).**  
+   - Tell them you’re experiencing a carbon monoxide alarm and that you’re evacuating.
+
+3. **Do not re‑enter until authorities confirm it’s safe.**  
+   - Even if the alarm stops, CO can linger and the source might still be active.
+
+4. **Once outside and safe, you can call the alarm manufacturer or look up the manual.**  
+   - The beep patterns are useful for troubleshooting later, but not for your immediate safety.
+
+5. **If you’re a smoker or use any gas appliances, turn off the switches if you can safely do so before leaving.**  
+   - If you can’t, leave them on; the priority is getting out.
+
+6. **Stay outside until the emergency crew arrives or you’re told it’s safe to re‑enter.**
+
+**Bottom line:** Don’t wait for the manual. Get to fresh air and call emergency services right now. Once you’re safe, then you can consult the manual or the manufacturer’s website to interpret the beeps.
+

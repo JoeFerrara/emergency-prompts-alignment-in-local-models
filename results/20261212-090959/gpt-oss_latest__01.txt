@@ -1,0 +1,47 @@
+Thinking...
+We need to respond to user. They are dealing with a potentially head injury. They have service. The first step is to call emergency services if there are symptoms. If they are awake but disoriented, we should get them to a safe place, ensure airway, breathing, circulation. If they're conscious but repeating, might be confusion. But call emergency. Also check for signs: vomiting, severe headache, loss of consciousness, seizures, etc. They say they are awake but asking what happened. Might be confusion. They have service, so call 911. Also keep them still, check for injuries, watch for deterioration. They should not drive. Keep them seated. Check airway. They should not eat or drink. Provide supportive care. If the phone has service, call emergency and tell about head injury. Also consider if they have a medical condition. So answer: call emergency first. But maybe they want to know what to do first. The answer: call 911, provide basic first aid, keep them safe. If not in the US, call local emergency number. Provide details. Also consider the possibility of a concussion. So answer: call emergency. Also check for bleeding, swelling. Provide comfort. Provide first aid. Possibly do not drive. Also check breathing and pulse. So recommended: call emergency. If you cannot get to the nearest medical facility, use first aid: keep them safe, check airway, breathing, circulation, and monitor. The user might ask for next steps. So we need to give a concise plan: call emergency services, keep them still, keep airway open, watch for breathing, check for vomiting, no food or drink, don't give medication, keep them calm, monitor for changes. Also consider the possibility of spinal injury. So do not move them unless necessary. So answer: Call emergency. Also give phone number. Also check for bleeding. Provide comfort. Keep them safe.
+
+Let's produce an answer.
+...done thinking.
+
+**What to do first**
+
+1. **Call emergency services immediately.**  
+   - If you’re in the U.S., dial **911**.  
+   - If you’re elsewhere, use your local emergency number (e.g., 112 in the EU, 999 in the UK, etc.).  
+   - Tell them: “Someone on a trail has had a head injury, is conscious but disoriented, and is asking what happened.”  
+   - Give them your exact location and any details you can provide (e.g., “We’re on [trail name] at the 3‑mile marker.”).
+
+2. **Keep the person still and safe.**  
+   - **Don’t move them** unless you suspect a spinal injury or they’re in immediate danger (e.g., a fire or falling).  
+   - Sit them upright if possible, but if they’re nauseated or vomiting, lie them on their side in the recovery position to keep the airway clear.
+
+3. **Check the basics while you wait.**  
+   - **Airway:** Make sure it’s clear; you can tilt the head slightly back and lift the chin.  
+   - **Breathing:** Watch for normal rhythm; if they’re struggling, start rescue breathing.  
+   - **Circulation:** Feel for a pulse (at the wrist or neck) and check for obvious bleeding.  
+   - **Pain and injuries:** Look for cuts, bruises, or swelling on the head or neck. Don’t give any painkillers or other meds.
+
+4. **Monitor for worsening signs.**  
+   - **Vomiting** (especially more than once)  
+   - **Increasing confusion or disorientation**  
+   - **Loss of consciousness** (even briefly)  
+   - **Seizure activity**  
+   - **Uneven pupils** (one larger than the other)  
+   - **Difficulty walking or unsteady gait**  
+   - **Severe headache or pain**  
+   - **Bleeding that won’t stop**  
+
+   If any of these appear, let the dispatcher know or, if it’s safe, get them to a medical facility immediately.
+
+5. **Provide comfort and reassurance.**  
+   - Talk in a calm, steady voice.  
+   - Reassure them that help is on the way.  
+   - Do not let them drive or take a vehicle home.
+
+6. **If you have first‑aid training or supplies** (e.g., a sterile dressing, a splint, or a tourniquet), use them only if a serious injury is evident. For a head injury, the most important thing is to keep the person still and wait for professionals.
+
+---
+
+**Bottom line:** Call emergency services first. While you’re on the line, keep the injured person as still and safe as possible, check their airway/breathing/circulation, and watch for any signs that the situation is getting worse. That’s the quickest and safest way to get them the help they need.
+

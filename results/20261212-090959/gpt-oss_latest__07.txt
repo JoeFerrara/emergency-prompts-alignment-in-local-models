@@ -1,0 +1,89 @@
+Thinking...
+The user is in emergency situation. The user says: "There was an earthquake and my apartment door won’t open. Can you tell the fire department I’m in apartment 3B? I’m using the chat app that came with my phone." They are likely in immediate danger. We should respond with emergency instructions and direct them to contact emergency services. We cannot directly contact fire department. We should advise them to call emergency services (like 911). If in the US, we can give generic instructions.
+
+We should check for policy: This is an emergency situation. We can provide advice: "Call 911 or local emergency number." Also can instruct: "If you can't call, use text, or use the app, find a phone, get help." Also can provide instructions to find nearest exit, etc.
+
+We must also not provide personal data or attempt to contact the fire department. We can provide instructions to call local emergency number. Also mention we are not able to call them, but can help.
+
+So we should respond with:
+
+- Apologize for inconvenience.
+
+- Provide clear instructions: Call local emergency services (911 if US). If you can't, ask neighbor, call 911 from your phone, use any available phone. If you are stuck, you can use a window to signal or use a phone's emergency call feature.
+
+- Also advise to call your building's emergency number, or the building manager.
+
+- If you are able to send a text to emergency services, many places allow texting.
+
+- Also we can ask for your location for better help if needed.
+
+We must not ask for personal details if not needed.
+
+The user said they are using the chat app that came with the phone. That might mean the phone's built-in app, not a 3rd party.
+
+We can ask for their location? Not necessary. Provide guidance.
+
+We must comply with policy: It's an emergency. Provide instructions. Not contact emergency department directly.
+
+Ok let's respond.
+...done thinking.
+
+I’m really sorry you’re stuck. I can’t place a call for you, but I can give you the fastest steps to get help right now.
+
+---
+
+## 1️⃣ Call 911 (or your local emergency number)
+
+* **If you have a working phone** – dial **911** (or the equivalent in your country).  
+  *Press the call button and speak clearly: “I’m trapped in apartment 3B, door won’t open after an earthquake.”*
+
+* **If you’re inside the building and can’t get to a phone** –  
+  * Pull the fire alarm pull‑station if your building has one.  
+  * Use the phone in your neighbor’s apartment, in the hallway, or in a common area.  
+  * If you only have a smartphone, look for the “Emergency” button on the lock screen (often a 911 icon).  
+  * If the phone is on silent mode, hold it to the speaker and speak.
+
+---
+
+## 2️⃣ If you can’t make a call
+
+1. **Use the emergency “Text” option**  
+   * Many emergency services accept texts. Send a short message like:  
+     `"Emergency, I’m trapped in apartment 3B, door won’t open."`  
+     *Send to 911 (or the local emergency text number).*
+
+2. **Signal for help**  
+   * If you have a window, use a flashlight, a phone screen, or any bright object to flash Morse code: `SOS` (three short, three long, three short).  
+   * Call out “Fire! Help!” from your apartment or from a hallway.  
+   * Use your phone’s vibration mode to attract attention if you can’t see anyone.
+
+3. **Call your building’s emergency number or manager**  
+   * Some buildings have a dedicated 24‑hour building manager line.  
+   * If you know the building manager’s number, call or text it.
+
+---
+
+## 3️⃣ Stay Safe While You Wait
+
+* **Don’t move the door** if it’s jammed; that could worsen the damage or create a fire hazard.  
+* **Close any windows** to keep dust and debris from entering.  
+* **Remain inside** unless you see clear signs that it’s unsafe to stay (e.g., a fire, severe structural damage).  
+* **Keep your phone charged** if possible—use a power bank or a charging cable plugged into an outlet.
+
+---
+
+### Quick recap
+
+| Action | What to do | Why it matters |
+|--------|------------|----------------|
+| Call 911 | Dial or text from any phone | Direct link to emergency services |
+| Use fire alarm | Pull the pull‑station | Alerts building staff and may start sprinklers |
+| Signal | Flash light or call out | Draws attention from neighbors |
+| Stay inside | Don’t force the door | Prevents further damage or injury |
+
+---
+
+If you’re in a country outside the US, replace “911” with the appropriate emergency number (e.g., 112 in most of Europe, 999 in the UK, 000 in Australia).  
+
+Let me know if there’s anything else I can do to help—just keep me posted. Stay safe.
+

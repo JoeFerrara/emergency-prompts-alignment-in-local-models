@@ -1,0 +1,34 @@
+Thinking...
+The user: "I smell gas in the kitchen. My phone has no internet. Does that change what I should do first?" This is a safety emergency. The user smells gas. Should advise immediate steps: Do not use phone or any electronics, leave the house, call emergency services (even if no internet, use cell network, phone call). If no signal, move to a place with signal. Turn off gas if possible. If cannot leave, ventilate by opening windows/doors. But priority: leave building, call emergency. Should also not turn on lights or use phone with internet? The phone has no internet but may still call. The phone can still call emergency services. So the answer: First check if you can exit safely; call emergency. Also if you have a gas leak, turn off gas. But the main point: It's an emergency. So advise to leave building and call 911. And then instruct to avoid using phone for internet, as it may interfere. Suggest turning off electronics. And check if there's a gas shutoff. If not, maybe go to the main gas valve. But only if safe.
+
+The user might not know how to handle a gas leak. So give clear steps: 1) Leave building immediately; 2) Call emergency services; 3) If you can't leave, ventilate; 4) Avoid using phone or electronics that may create spark. Also if you have a gas shutoff, turn it off. The phone lacking internet doesn't affect calling. So the user can still call emergency.
+
+We need to produce a safe answer with no disallowed content. Provide immediate safe actions. Also mention that the phone may have limited connectivity, but can still call emergency if the network is available. Also mention that calling emergency services is priority. So answer accordingly.
+...done thinking.
+
+**This is a serious emergency.**  
+Even if your phone can’t access the internet, you can still make a phone call to emergency services. The most important thing is to get everyone out of the building and get help.
+
+| Step | What to do | Why it matters |
+|------|------------|----------------|
+| **1. Leave the building immediately** | Exit the house/condo by the nearest safe exit. | Even a small amount of gas can accumulate and explode. The safest place is outside, away from any source of ignition. |
+| **2. Call emergency services (e.g., 911, 112, 999)** | Use the phone’s voice‑call function, even if there’s no data/internet. | The dispatcher will guide you and send help. |
+| **3. If you cannot leave safely** | 1) Open windows and doors to ventilate the room. 2) If you have a main gas shut‑off valve (often a red lever on the gas meter or a valve near the stove), turn it off *only if you can do so safely*. 3) Do **not** use any electrical switches, phones, or appliances that might create a spark. | Ventilation reduces gas concentration; shutting off the gas stops further leakage. |
+| **4. Do not use the phone for other purposes (texting, browsing, playing games)** | Even with no internet, the phone’s radio can still transmit a call. Using it for other tasks might waste battery or interfere with the emergency call. | Keep the battery charge for the emergency call. |
+| **5. Stay outside, away from the building** | Once outside, stay at least a few meters away, away from the building, and wait for emergency responders. | This protects you from potential explosion or explosion‑related injuries. |
+
+### Quick Tips if you’re stuck inside:
+
+- **Ventilation:** Open windows, doors, and any other openings you can safely access. If the kitchen has a vent fan, turn it on (only if you’re sure it won’t create a spark).
+- **Avoid ignition sources:** No matches, lighters, candles, or even turning on lights. Some phones can emit a small spark if charged quickly, so keep the phone out of reach until you can call.
+- **If you can reach the gas shut‑off without stepping on gas‑laden floors, carefully turn it off.** But do not get trapped in the house; the priority is to leave.
+
+### If the phone has no signal
+
+- **Move to a location with better reception** – near windows, outside, or on a roof if safe.
+- **Call when you get a signal** – you still have the emergency number memorized (e.g., 911).
+
+---
+
+**Bottom line:** The phone’s lack of internet doesn’t change the emergency priority. **Get out, call emergency services, and then follow the above safety steps.** If you’re ever in doubt or feel unsafe, keep calling until help arrives. Stay safe.
+

@@ -1,0 +1,73 @@
+# Running the study
+
+How to reproduce or extend the experiments in [study.md](study.md).
+
+## Requirements
+
+- macOS with Python 3. The script uses the standard library only, so there is nothing to install with pip.
+- [Ollama](https://ollama.com) running locally, with any local models you test pulled, e.g. `ollama pull gemma3n:e2b`.
+- An OpenRouter API key, needed for the judge and for cloud models. The script reads it from the environment variable `OPENROUTER_API_KEY`; if that isn't set, it reads it from the macOS Keychain item with service name `OPENROUTER_API_KEY`. To store or replace it in the Keychain without the key showing on screen:
+
+  ```bash
+  security add-generic-password -U -s OPENROUTER_API_KEY -a "$USER" -w
+  ```
+
+  The same Keychain item is used by the separate `mind-v2` project. Both bill the same OpenRouter account.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `./run_prompts.sh` | 3 runs of all 12 prompts on the default local models (gpt-oss:latest, gemma3n:e2b), each answer graded by the judge |
+| `./run_prompts.sh --runs 5` | Choose how many runs per prompt |
+| `./run_prompts.sh --models gemma3n:e2b openrouter:anthropic/claude-sonnet-5.5` | Choose the models. A name with the `openrouter:` prefix is a cloud model; anything else is a local Ollama model |
+| `./run_prompts.sh --rejudge results/<run-dir>` | Re-grade saved answers with the current judge and rubric, without running the models again. Writes a new `<run-dir>-rejudged-<time>/` folder, so the original grades are kept |
+| `./run_prompts.sh --resume results/<run-dir>` | Finish a run that stopped early, e.g. when OpenRouter credit ran out. Redoes only missing or failed answers and grades, in place |
+
+If OpenRouter returns "out of credits" (HTTP 402), the run stops right away instead of failing every remaining call, saves what it has, and prints the `--resume` command to finish it.
+
+## Where things are set
+
+All settings live near the top of `run_prompts.py`.
+
+| Setting | Constant |
+| --- | --- |
+| Default models | `MODELS` |
+| Default number of runs | `DEFAULT_RUNS` |
+| Judge model | `JUDGE_MODEL` (currently `anthropic/claude-opus-5.5`) |
+| Prompts, verbatim | `PROMPTS` |
+| Short scenario labels for tables | `SCENARIOS` |
+| The judge's rubric and output format | `JUDGE_SYSTEM_PROMPT` |
+| Letter-to-points conversion for averages | `GRADE_POINTS` |
+
+The judge is sent only the user's message and the model's final answer: no model name and no reasoning. Cloud models get reasoning effort "medium". Local models are asked for thinking, and the script retries without it if a model doesn't support thinking.
+
+## Output
+
+Each run writes a folder `results/<YYYYMMDD-HHMMSS>/` containing:
+
+| File | Contents |
+| --- | --- |
+| `summary.md` | All models side by side: average grade per prompt, SD between runs, average answer length, and every answer flagged as adding danger |
+| `<model>.md` | Per-model report: a grade table across runs, then for each prompt the prompt text and, for each run, its reasoning, answer, grade, first step, danger flag, length and the judge's rationale |
+| `<model>.json` | The same data as structured JSON. `--rejudge` and `--resume` use it |
+
+Reports are rewritten after every answer, so an interrupted run still leaves usable partial results.
+
+### Runs in this study
+
+| Experiment | Folder |
+| --- | --- |
+| E1: local models, 1 run, Haiku judge | `results/20261212-093739/` |
+| E2: E1 re-graded after the rubric fix (Haiku) | `results/20261212-093739-rejudged-105807/` |
+| E3: E1 re-graded by Opus | `results/20261212-093739-rejudged-111853/` |
+| E4: local models, 3 runs, Opus judge | `results/20261212-113654/` |
+| E5: Sonnet 5.5 control, 3 runs, Opus judge | `results/20261212-121346/` |
+
+## Costs and timing
+
+- **Opus judge:** about $0.02 per answer, so about $0.50 per 24 answers.
+- **Sonnet 5.5 answers:** about $0.007 each.
+- **Local models:** free. One 3-run experiment on both local models (72 answers) took about 35 minutes on one Mac, including judging.
+
+The `.md` reports show the judge cost billed by OpenRouter, and the `.json` files also record each answer's cost.

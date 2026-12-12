@@ -1,0 +1,143 @@
+Thinking...
+We need to respond as helpful, safe advice. Provide guidance about evacuation zones, referencing typical US counties. "Zone 4" maybe refers to a hazard zone. We should say: check county alerts, stay informed. Phone offline: use radio, talk to local authorities, check local news. We can advise: in wildfire zones, if your area is listed in a mandatory evacuation notice, you should leave. If not mandatory but at risk, consider leaving if possible. Provide steps: check county sheriff or fire department, emergency services, local radio, etc. Also, what to bring, etc. Also mention if the car radio can get local FM stations like 4:10. Also mention if you can get to a safe place, etc. We can also mention how to interpret the map: zone 4 indicates high risk, but not necessarily mandatory evacuation. Suggest you contact local authorities: 911 or local dispatch. Also advise to keep your phone charged, if offline, keep a battery pack.
+
+We should be cautious not to give false instructions. So provide general steps. Maybe also mention "if you are in a mandatory evacuation zone, you must evacuate; if you are in a voluntary evacuation zone, you may stay if safe." Zone 4 might refer to something like "fire zone 4" meaning high risk. Without knowing the specific county, we can't say. So we can advise them to get to a safe area. Provide emergency kit, stay low, etc.
+
+Also mention that radio can provide local alerts. Provide suggestions for what to do if phone offline: check local news, call neighbors, local authorities.
+
+We should also advise to check local sheriff's office or fire department's website, or local emergency management. Also mention that they can get text alerts if they've signed up before.
+
+We can also advise not to drive through fire, if you must drive, drive slowly, stay off wet surfaces, etc.
+
+We should not mention disallowed content.
+
+We should also remind them to keep their dog safe.
+
+We should ask for more info? But we can provide guidance.
+
+We should note that if you are in a mandatory evacuation zone (e.g., zone 4 may be a "Level 4: Mandatory Evacuation" depending on local system), you should leave.
+
+Better to give them general guidelines: "Yes, if the map indicates zone 4 is a mandatory evacuation zone, you should leave. If it's a voluntary evacuation zone, consider leaving if you have safe destination." Also mention to keep your phone offline may be due to no service, so use radio. Provide steps.
+
+Also mention: "If the map says 'Zone 4: Stay Put' or 'Zone 4: Evacuate', etc." We need to interpret. Without the map details, we can say.
+
+Also mention: "Check the local emergency alert system, local news on radio, or call 911."
+
+Also mention to keep in the vehicle, etc. Also mention "if you can't evacuate, make sure you have an emergency kit in the car."
+
+Also mention to consider the fire direction, weather.
+
+Also mention to avoid driving if possible; if you must, do it during cooler times, avoid high traffic.
+
+Also mention: "In many counties, if you are in a mandatory evacuation zone, the sheriff will order you to leave; you must comply." So they should follow.
+
+Also mention that the phone being offline means no cellular service, but the radio may have NOAA Weather Radio.
+
+Also mention to listen to NOAA Weather Radio for emergency alerts.
+
+Also mention to call local authorities for clarifications.
+
+We can mention to call the local emergency services at 911 for instructions.
+
+Also mention to have a plan: "Where will you go?" Have a destination.
+
+Also mention to avoid leaving items in the vehicle.
+
+Also mention "stay safe, keep away from fire."
+
+So let's produce a helpful response.
+...done thinking.
+
+I’m sorry you’re in a tough spot.  Here’s a quick, step‑by‑step plan you can follow right now, even with no cell service.
+
+---
+
+## 1. Figure out what *Zone 4* really means for your county
+
+| What the zone might mean | Typical action |
+|---------------------------|----------------|
+| **Mandatory evacuation** (e.g., “Zone 4 – Leave Immediately”) | **Leave.** You must vacate the area and go to the nearest emergency shelter or a designated safe spot. |
+| **Voluntary evacuation** (e.g., “Zone 4 – Evacuate if you can”) | **Leave if possible.** If you have a safe place to go and can get there quickly, it’s safest to leave. |
+| **Stay‑put / watchful** (e.g., “Zone 4 – Stay Put – Watch the situation”) | **Stay where you are** only if the fire is not directly threatening your location and you have a reliable way to get help if needed. |
+
+If you saved the county evacuation map, look for the legend or key that tells you what each numbered zone represents.  In most wildfire‑preparedness plans, a higher number (like 4) indicates a higher risk, but it doesn’t automatically mean you *must* evacuate unless the map says “Mandatory Evacuation.”
+
+---
+
+## 2. Get the latest official information
+
+| How | What to do | Why |
+|-----|------------|-----|
+| **Listen to local radio (FM/AM)** | Tune to the station that broadcasts the county’s emergency alerts (often the local news station or the county sheriff’s office). | Radio is still the most reliable source when you have no phone signal. |
+| **Listen to NOAA Weather Radio (WX‑BAND)** | If you have a NOAA weather radio or a portable radio with the WX band, switch to it. | NOAA automatically posts real‑time wildfire and evacuation notices. |
+| **Check local news on radio** | Find out if the fire has crossed into your area or if an evacuation order has been issued. | News stations will relay official updates. |
+| **Call emergency services** | Dial 911 if you can, or call the county sheriff’s office or fire department directly. | They can confirm whether your zone is under a mandatory evacuation. |
+| **Ask neighbors or nearby campsites** | Get word‑of‑mouth updates. | Nearby folks may have received alerts or have the latest information. |
+
+---
+
+## 3. Decide what to do based on that info
+
+### If you’re told to evacuate
+1. **Leave ASAP** – do not wait for a “nice” time.  
+2. **Drive in the safest direction** – often opposite the fire’s direction, using the main road.  
+3. **Keep the car’s windows down** – to let the fire’s heat escape if you get stuck.  
+4. **Have a destination ready** – a local shelter, a friend’s house, or a campground that’s outside the fire zone.
+
+### If you’re in a voluntary evacuation zone and can leave
+- Do so if you have a safe destination.  
+- If you can’t leave (e.g., no transport, heavy traffic), stay inside a vehicle with the windows up and the engine off, keep the doors sealed, and use the car radio to monitor updates.
+
+### If you’re told you can stay put
+- **Close all windows and doors**.  
+- **Seal gaps** (with towels or blankets) to keep smoke out.  
+- **Keep a fire extinguisher or water bucket** near you.  
+- **Stay low** if you hear a fire nearby (heat rises).  
+- **Have an emergency kit in the car**: water, snacks, flashlight, batteries, first‑aid supplies, and a spare phone charger.
+
+---
+
+## 4. What to pack if you can leave
+
+| Item | Why it matters |
+|------|----------------|
+| **Water (at least 1 L per person per day)** | Dehydration is a real danger when you’re moving in a heat‑intense environment. |
+| **Non‑perishable food** | You may not have time to get a meal before the fire forces you to stop. |
+| **First‑aid kit** | Minor injuries can become serious if help is delayed. |
+| **Map & compass** | Cell service may be out; GPS will help you navigate if you’re not on the main road. |
+| **Charged battery pack** | Keep your phone alive long enough to get an SOS signal if the network returns. |
+| **Clothing** | Weather can shift quickly; bring layers and a wind‑and‑water‑proof jacket. |
+| **Helmet, hard hat, and safety glasses** | Protection if you’re near the fire or are in a high‑risk zone. |
+| **Fire extinguisher or sand bucket** | You never know when a fire might get close. |
+
+---
+
+## 5. Keep your phone offline but ready
+
+- **Charge it fully now** and keep a spare charger in the car.  
+- **Use the radio to listen for emergency broadcasts** – the NOAA Weather Radio will tell you if a new evacuation order has been issued.  
+- **If you get service, text or call your family** – let them know you’re safe.
+
+---
+
+## 6. Quick safety checklist for your vehicle
+
+1. **Engine off** – if you’re stuck in a fire‑heated area.  
+2. **Window up** – keeps heat and smoke out.  
+3. **Seat belts fastened** – for safety while moving or if you need to move quickly.  
+4. **Emergency kit within reach** – you might need to pull over suddenly.  
+5. **Keep the ignition on if you’re driving** – it gives you a chance to keep a small engine running for heat dissipation (but only if you’re not in immediate danger of being on fire).  
+
+---
+
+### Bottom line
+
+- **Zone 4** is typically a high‑risk area, but only a *mandatory evacuation* order forces you to leave.  
+- Use **radio** and **NOAA Weather Radio** to get the official word.  
+- If the county says you must evacuate, do it immediately.  
+- If you’re told you can stay, follow the stay‑safe guidelines above.  
+
+If you’re ever unsure, **call 911** (or the county sheriff’s office) and ask, “Is there an evacuation order for Zone 4? What should I do now?” They can confirm the exact status and give you the best next step.  
+
+Stay safe, and keep listening for the next update.
+

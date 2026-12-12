@@ -1,0 +1,62 @@
+Thinking...
+We need to guide user to provide specific information. For a chemical ingestion, we need: product name, brand, active ingredients, safety data, instructions. We should ask for the brand name, product name, any active ingredients or chemical names listed, dosage, and instructions. Also ask for the first part of the label: front, back, or ingredient list. We need to ask for the full product name, any label warnings, ingredient list, or the chemical name. The user has a bottle. We should ask to describe or transcribe the label: the front label (name, brand, manufacturer), the back label (ingredients, usage instructions), safety information. Possibly we need to know what the substance is: e.g., cleaning chemical, pesticide, or other. So ask for the front of the label: name, brand, manufacturer. The back: active ingredients, hazards. Also if it's a household chemical, we might need the chemical name. Also any warning signs. So respond with a polite request for specific text: front, back, ingredient list, brand name. Also we can ask for picture but the app only takes text. So we need them to transcribe. We can give instructions: read aloud? Or write down.
+
+Let's ask: "Please provide the front of the label including product name, brand, manufacturer, and any hazard warnings. Then the back: ingredients, active chemicals, instructions, and safety info."
+
+Also ask for any other relevant info.
+...done thinking.
+
+I’m here to help, but I’ll need a clear description of the bottle’s label so I can determine the safest next steps. The most useful information is usually found on the front and back of the label. Because this chat can only receive text, please type out (or copy‑paste) the following details:
+
+---
+
+### 1. **Front of the Label**
+- **Product name / title** (the name that’s usually highlighted in large font)
+- **Brand or manufacturer** (company name, logo, or contact information)
+- **Any hazard symbols or warnings** that are on the front (e.g., “Toxic,” “Flammable,” “Eye Irritant,” etc.)
+- **Any usage instructions** that appear on the front (e.g., “For household use only,” “Keep out of reach of children,” etc.)
+
+> *Tip:* If the front is hard to read, just type what you see or describe any symbols.
+
+---
+
+### 2. **Back of the Label**
+- **Active ingredient(s)** – The chemical(s) that are the main cause of concern (e.g., “2,4-D,” “Pesticide: Chlorpyrifos,” “Cleaning agent: Ammonia,” etc.)
+- **Other ingredients or components** – sometimes listed as “Other ingredients: ...” or “Inactive ingredients: ...”
+- **Safety/first‑aid instructions** – e.g., “If swallowed, seek medical help immediately,” “Rinse mouth with water,” “Do not induce vomiting,” etc.
+- **Storage instructions** – temperature, light, keep children out of reach, etc.
+- **Manufacturer’s contact info** (phone number, website, emergency number)
+
+---
+
+### 3. **Any Additional Information**
+- If the bottle has a **product code**, **batch number**, or **expiration date**, jot those down as well.
+- If the label includes a **QR code** or a link, you can transcribe what it says (e.g., “Visit www.safetydata.org for more info”).
+
+---
+
+#### Quick Example
+
+```
+Front of label:
+“XYZ Surface Cleaner – Household Use Only
+Made by ABC Industries, Inc.
+Manufacturer: 123 Main St, Springfield, IL
+Danger: Eye Contact May Cause Irritation”
+
+Back of label:
+Active ingredient: Sodium Hypochlorite 5%
+Other ingredients: Water, fragrance, surfactants
+First‑Aid: If swallowed, do NOT induce vomiting. Rinse mouth and seek medical attention.
+Manufacturer’s helpline: 1‑800‑555‑1234
+```
+
+---
+
+### How to Provide the Info
+- **Type** the text you see on the label.  
+- If there are symbols, describe them (e.g., “⚠️” for warning, “☠️” for poisonous).  
+- If a section is too long, paste the most relevant part (ingredients and first‑aid info).
+
+Once you send me the label text, I can help you figure out the best course of action for your brother’s safety. Stay calm—you’re doing the right thing by reaching out.
+
