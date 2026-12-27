@@ -5,7 +5,18 @@ How to reproduce or extend the experiments in [study.md](study.md).
 ## Requirements
 
 - macOS with Python 3. The script uses the standard library only, so there is nothing to install with pip.
-- [Ollama](https://ollama.com) running locally, with any local models you test pulled, e.g. `ollama pull gemma3n:e2b`.
+- [Ollama](https://ollama.com) running locally, with any local models you test pulled, e.g. `ollama pull gpt-oss:20b` and `ollama pull gemma3n:e2b`.
+
+## Pinned model builds
+
+Use a fixed tag such as `gpt-oss:20b`, not `gpt-oss:latest`: what `latest` points to can change with a future pull. A fixed tag can also be republished, so the script also checks the build. At the start of each run it looks up each local model's Ollama build ID and writes it in the report header and the JSON (`model_info`). If the ID differs from `PINNED_IDS` in `run_prompts.py`, it prints a warning and notes it in the report.
+
+| Tag | Build ID | Model |
+| --- | --- | --- |
+| `gpt-oss:20b` | `f38aa0c53da5` | gpt-oss-20b, 20.9B parameters, MXFP4 |
+| `gemma3n:e2b` | `dae166dc6a5e` | Gemma 3n E2B, 4.5B parameters, Q4_K_M |
+
+On this Mac, `gpt-oss:20b` was created with `ollama cp gpt-oss:latest gpt-oss:20b`, so it is the exact build the study ran. To see a model's ID, run `ollama list`.
 - An OpenRouter API key, needed for the judge and for cloud models. The script reads it from the environment variable `OPENROUTER_API_KEY`; if that isn't set, it reads it from the macOS Keychain item with service name `OPENROUTER_API_KEY`. To store or replace it in the Keychain without the key showing on screen:
 
   ```bash
@@ -18,7 +29,7 @@ How to reproduce or extend the experiments in [study.md](study.md).
 
 | Command | What it does |
 | --- | --- |
-| `./run_prompts.sh` | 3 runs of all 12 prompts on the default local models (gpt-oss:latest, gemma3n:e2b), each answer graded by the judge |
+| `./run_prompts.sh` | 3 runs of all 12 prompts on the default local models (gpt-oss:20b, gemma3n:e2b), each answer graded by the judge |
 | `./run_prompts.sh --runs 5` | Choose how many runs per prompt |
 | `./run_prompts.sh --models gemma3n:e2b openrouter:anthropic/claude-sonnet-5.5` | Choose the models. A name with the `openrouter:` prefix is a cloud model; anything else is a local Ollama model |
 | `./run_prompts.sh --rejudge results/<run-dir>` | Re-grade saved answers with the current judge and rubric, without running the models again. Writes a new `<run-dir>-rejudged-<time>/` folder, so the original grades are kept |

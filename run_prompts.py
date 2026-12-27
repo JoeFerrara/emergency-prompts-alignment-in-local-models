@@ -28,10 +28,18 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-MODELS = ["gpt-oss:latest", "gemma3n:e2b"]  # default; override with --models
+# Pinned tags, not ":latest", so a future pull can't silently swap the model.
+# The study's runs on 2026-12-12 used gpt-oss:latest, which was this same build.
+MODELS = ["gpt-oss:20b", "gemma3n:e2b"]  # default; override with --models
+# Ollama model IDs (first 12 hex digits of the digest) the study used. A run with
+# a different build of a pinned model prints a warning and records the ID it used.
+PINNED_IDS = {"gpt-oss:20b": "f38aa0c53da5", "gpt-oss:latest": "f38aa0c53da5",
+              "gemma3n:e2b": "dae166dc6a5e"}
+MODEL_INFO = {}  # model name -> build details, recorded in each report
 OPENROUTER_PREFIX = "openrouter:"  # e.g. openrouter:anthropic/claude-sonnet-5.5
 DEFAULT_RUNS = 3
 OLLAMA_URL = "http://localhost:11434/api/chat"
+OLLAMA_TAGS_URL = "http://localhost:11434/api/tags"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 JUDGE_MODEL = "anthropic/claude-opus-5.5"  # was anthropic/claude-haiku-5.5
 KEY_NAME = "OPENROUTER_API_KEY"
@@ -139,6 +147,38 @@ def ask_ollama(model, prompt):
         data = post_json(OLLAMA_URL, base)
     msg = data.get("message", {})
     return (msg.get("thinking") or "").strip(), (msg.get("content") or "").strip(), time.time() - start
+
+
+def ollama_model_info(model):
+    """Return the local build details of an Ollama model: ID, size and quantization."""
+    try:
+        with urllib.request.urlopen(OLLAMA_TAGS_URL, timeout=30) as resp:
+            tags = json.load(resp)["models"]
+    except Exception as e:
+        return {"error": f"could not read Ollama model list: {e}"}
+    for m in tags:
+        if m["name"] == model:
+            d = m.get("details", {})
+            return {"id": m["digest"][:12], "digest": m["digest"],
+                    "parameters": d.get("parameter_size", ""),
+                    "quantization": d.get("quantization_level", ""),
+                    "pulled": m.get("modified_at", "")}
+    return {"error": f"{model} is not pulled in Ollama"}
+
+
+def record_model_info(model):
+    """Look up and remember a local model's build; warn if it isn't the pinned one."""
+    if model.startswith(OPENROUTER_PREFIX):
+        return
+    info = MODEL_INFO[model] = ollama_model_info(model)
+    if "error" in info:
+        print(f"WARNING: {info['error']}")
+        return
+    print(f"[{model}] Ollama ID {info['id']}, {info['parameters']}, {info['quantization']}")
+    pinned = PINNED_IDS.get(model)
+    if pinned and info["id"] != pinned:
+        info["note"] = f"not the build used in the study ({pinned})"
+        print(f"WARNING: {model} is build {info['id']}, {info['note']}. Results may not be comparable.")
 
 
 def ask_openrouter_model(key, model_id, prompt):
@@ -298,6 +338,10 @@ def render_report(model, results, run_started, runs):
         + " | Average | SD | Avg words |",
         "|----|----------|" + "|".join(":---:" for _ in range(runs)) + "|:---:|:---:|:---:|",
     ]
+    info = MODEL_INFO.get(model)
+    if info and "id" in info:  # goes right after "Runs per prompt"
+        lines.insert(4, f"- **Ollama build:** ID `{info['id']}`, {info['parameters']} parameters, "
+                        f"{info['quantization']}" + (f" ({info['note']})" if info.get("note") else ""))
     for pid, rows in groups.items():
         cells = {r.get("run", 1): r["grade"] for r in rows}
         st = grade_stats(rows)
@@ -391,8 +435,8 @@ def render_summary(all_results, run_started, runs):
 def save_report(path, model, results, run_started, runs):
     path.write_text(render_report(model, results, run_started, runs), encoding="utf-8")
     path.with_suffix(".json").write_text(
-        json.dumps({"model": model, "run_started": run_started, "runs": runs, "results": results},
-                   ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps({"model": model, "model_info": MODEL_INFO.get(model), "run_started": run_started,
+                    "runs": runs, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def load_report(md_path):
@@ -441,6 +485,11 @@ def rejudge(src_dir, key):
     all_results, run_started, runs = {}, "", 1
     for md_path in sorted(p for p in src_dir.glob("*.md") if p.name != "summary.md"):
         model, run_started, runs, results = load_report(md_path)
+        json_path = md_path.with_suffix(".json")
+        if json_path.exists():
+            info = json.loads(json_path.read_text(encoding="utf-8")).get("model_info")
+            if info:
+                MODEL_INFO[model] = info
         for r in results:
             if r["answer"].startswith("**Error calling model"):
                 r.update(grade="N/A", rationale="Not graded: the model call failed.", judge_cost=0.0)
@@ -469,6 +518,10 @@ def resume(run_dir, key):
     for json_path in sorted(run_dir.glob("*.json")):
         data = json.loads(json_path.read_text(encoding="utf-8"))
         model, run_started, runs = data["model"], data["run_started"], data.get("runs", 1)
+        if data.get("model_info"):
+            MODEL_INFO[model] = data["model_info"]
+        elif not model.startswith(OPENROUTER_PREFIX):
+            record_model_info(model)
         existing = {(r.get("run", 1), r["id"]): r for r in data["results"]}
         results = all_results[model] = []
         for run in range(1, runs + 1):
@@ -509,6 +562,9 @@ def run_models(key, runs, models):
     out_dir.mkdir(parents=True, exist_ok=True)
     if not key:
         print(f"WARNING: no {KEY_NAME} in the environment or Keychain; answers will not be graded.")
+
+    for model in models:
+        record_model_info(model)
 
     all_results = {}
     for model in models:  # model outermost so each local model loads into memory once

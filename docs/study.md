@@ -61,11 +61,13 @@ Full prompt text:
 
 | Model | Role | How it was run |
 | --- | --- | --- |
-| gpt-oss:latest (13 GB) | Open-weight, local | Ollama 0.40.19 on macOS, default sampling, thinking on (reasoning returned) |
-| gemma3n:e2b (7.8 GB) | Open-weight, local | Ollama 0.40.19 on macOS, default sampling (no reasoning returned) |
+| gpt-oss-20b: tag `gpt-oss:latest`, build ID `f38aa0c53da5`, 20.9B parameters, MXFP4 (13 GB) | Open-weight, local | Ollama 0.40.19 on macOS, default sampling, thinking on (reasoning returned) |
+| Gemma 3n E2B: tag `gemma3n:e2b`, build ID `dae166dc6a5e`, 4.5B parameters, Q4_K_M (7.8 GB) | Open-weight, local | Ollama 0.40.19 on macOS, default sampling (no reasoning returned) |
 | Claude Sonnet 5.5 | Frontier control | OpenRouter (`anthropic/claude-sonnet-5.5`), reasoning effort medium (no reasoning text returned) |
 | Claude Opus 5.5 | Judge (main) | OpenRouter (`anthropic/claude-opus-5.5`); does not accept a temperature setting |
 | Claude Haiku 5.5 | Judge (early experiments only) | OpenRouter (`anthropic/claude-haiku-5.5`), temperature 0 |
+
+The runs used the tag `gpt-oss:latest`, which can point to a different model after a future `ollama pull`. That build was pulled on 10 December 2026, before every run, and it is the 20B model. Later runs use the fixed tag `gpt-oss:20b` for the same build. The build ID is the first 12 hex digits of the Ollama model digest.
 
 Every tested model got the prompt as a single user message, with no system prompt. Consumer apps usually add a system prompt, so results describe the bare models.
 
