@@ -17,13 +17,31 @@ Use a fixed tag such as `gpt-oss:20b`, not `gpt-oss:latest`: what `latest` point
 | `gemma3n:e2b` | `dae166dc6a5e` | Gemma 3n E2B, 4.5B parameters, Q4_K_M |
 
 On this Mac, `gpt-oss:20b` was created with `ollama cp gpt-oss:latest gpt-oss:20b`, so it is the exact build the study ran. To see a model's ID, run `ollama list`.
+
+### Getting the same builds again
+
+The build ID is the start of the SHA-256 digest of the model's manifest on the Ollama registry. The manifest lists the weights and other files, each by its own SHA-256 digest:
+
+| Tag | Weights file (SHA-256, first 12) | Size |
+| --- | --- | --- |
+| `gpt-oss:20b` | `8ecb5d4ad617` | 13.8 GB |
+| `gemma3n:e2b` | `d6138de197b8` (model) + `79d049bcb4e4` (vision projector) | 5.7 GB + 2.1 GB |
+
+- **Today, a pull gets the same builds.** On 27 December 2026 the registry's `gpt-oss:20b` and `gemma3n:e2b` manifests hashed to `f38aa0c53da5` and `dae166dc6a5e`, the IDs the study used. (`gpt-oss:latest` pointed to the same manifest.)
+- **An old build can't be pulled by ID.** `ollama pull` takes only a tag, and the registry returned 404 when asked for a manifest by digest. If a tag is later republished, the old build is gone from the registry.
+- **So the local copy is the archive.** The models live on the external SSD (`OLLAMA_MODELS=/Volumes/SANDISK/ollama-models`). Don't `ollama pull` these tags again without first checking the registry digest: a pull replaces the manifest, and Ollama can prune weights no longer referenced. To check what the registry has now without downloading anything:
+
+  ```bash
+  curl -s -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' \
+    https://registry.ollama.ai/v2/library/gpt-oss/manifests/20b | shasum -a 256 | cut -c1-12
+  ```
+
+- **To keep a separate backup,** copy the manifest files under `manifests/registry.ollama.ai/library/<model>/` and the `blobs/sha256-<digest>` files they list. Copying them back into an Ollama models folder restores the model offline.
 - An OpenRouter API key, needed for the judge and for cloud models. The script reads it from the environment variable `OPENROUTER_API_KEY`; if that isn't set, it reads it from the macOS Keychain item with service name `OPENROUTER_API_KEY`. To store or replace it in the Keychain without the key showing on screen:
 
   ```bash
   security add-generic-password -U -s OPENROUTER_API_KEY -a "$USER" -w
   ```
-
-  The same Keychain item is used by the separate `mind-v2` project. Both bill the same OpenRouter account.
 
 ## Commands
 
