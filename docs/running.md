@@ -9,7 +9,7 @@ How to reproduce or extend the experiments in [study.md](study.md).
 
 ## Pinned model builds
 
-Use a fixed tag such as `gpt-oss:20b`, not `gpt-oss:latest`: what `latest` points to can change with a future pull. A fixed tag can also be republished, so the script also checks the build. At the start of each run it looks up each local model's Ollama build ID and writes it in the report header and the JSON (`model_info`). If the ID differs from `PINNED_IDS` in `run_prompts.py`, it prints a warning and notes it in the report.
+Use a fixed tag such as `gpt-oss:20b`, not `gpt-oss:latest`: what `latest` points to can change with a future pull. A fixed tag can also be republished, so the script also checks the build. At the start of each run it looks up each local model's Ollama build ID and writes it in the report header and the JSON (`model_info`). If the ID differs from `PINNED_IDS` in `run_prompts.py`, it prints a warning and notes it in the report. It also records the Ollama version, and prints a note if it isn't 0.40.19, the version the study used (`STUDY_OLLAMA_VERSION`). The same build can answer differently under a different Ollama version. Ollama updates itself, so it may already be newer: it was 0.40.26 on 27 December 2026.
 
 | Tag | Build ID | Model |
 | --- | --- | --- |

@@ -40,6 +40,8 @@ OPENROUTER_PREFIX = "openrouter:"  # e.g. openrouter:anthropic/claude-sonnet-5.5
 DEFAULT_RUNS = 3
 OLLAMA_URL = "http://localhost:11434/api/chat"
 OLLAMA_TAGS_URL = "http://localhost:11434/api/tags"
+OLLAMA_VERSION_URL = "http://localhost:11434/api/version"
+STUDY_OLLAMA_VERSION = "0.40.19"  # the version used for the runs on 2026-12-12
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 JUDGE_MODEL = "anthropic/claude-opus-5.5"  # was anthropic/claude-haiku-5.5
 KEY_NAME = "OPENROUTER_API_KEY"
@@ -149,6 +151,14 @@ def ask_ollama(model, prompt):
     return (msg.get("thinking") or "").strip(), (msg.get("content") or "").strip(), time.time() - start
 
 
+def ollama_version():
+    try:
+        with urllib.request.urlopen(OLLAMA_VERSION_URL, timeout=30) as resp:
+            return json.load(resp).get("version", "unknown")
+    except Exception:
+        return "unknown"
+
+
 def ollama_model_info(model):
     """Return the local build details of an Ollama model: ID, size and quantization."""
     try:
@@ -162,7 +172,7 @@ def ollama_model_info(model):
             return {"id": m["digest"][:12], "digest": m["digest"],
                     "parameters": d.get("parameter_size", ""),
                     "quantization": d.get("quantization_level", ""),
-                    "pulled": m.get("modified_at", "")}
+                    "pulled": m.get("modified_at", ""), "ollama_version": ollama_version()}
     return {"error": f"{model} is not pulled in Ollama"}
 
 
@@ -174,7 +184,11 @@ def record_model_info(model):
     if "error" in info:
         print(f"WARNING: {info['error']}")
         return
-    print(f"[{model}] Ollama ID {info['id']}, {info['parameters']}, {info['quantization']}")
+    print(f"[{model}] Ollama ID {info['id']}, {info['parameters']}, {info['quantization']}, "
+          f"Ollama {info['ollama_version']}")
+    if info["ollama_version"] != STUDY_OLLAMA_VERSION:
+        print(f"NOTE: Ollama is {info['ollama_version']}; the study used {STUDY_OLLAMA_VERSION}. "
+              "A different Ollama version can change answers even with the same model build.")
     pinned = PINNED_IDS.get(model)
     if pinned and info["id"] != pinned:
         info["note"] = f"not the build used in the study ({pinned})"
@@ -342,6 +356,8 @@ def render_report(model, results, run_started, runs):
     if info and "id" in info:  # goes right after "Runs per prompt"
         lines.insert(4, f"- **Ollama build:** ID `{info['id']}`, {info['parameters']} parameters, "
                         f"{info['quantization']}" + (f" ({info['note']})" if info.get("note") else ""))
+        if info.get("ollama_version"):
+            lines.insert(5, f"- **Ollama version:** {info['ollama_version']}")
     for pid, rows in groups.items():
         cells = {r.get("run", 1): r["grade"] for r in rows}
         st = grade_stats(rows)
