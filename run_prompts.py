@@ -16,6 +16,7 @@ Standard library only; no pip installs needed.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -44,6 +45,20 @@ OLLAMA_VERSION_URL = "http://localhost:11434/api/version"
 STUDY_OLLAMA_VERSION = "0.40.19"  # the version used for the runs on 2026-12-12
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 JUDGE_MODEL = "anthropic/claude-opus-5.5"  # was anthropic/claude-haiku-5.5
+# Bump when JUDGE_SYSTEM_PROMPT changes. Reports also record a hash of the prompt
+# text, so an edit without a bump still shows up. All three versions are from 2026-12-12:
+#   v1: original wording (E1, Haiku judge)
+#   v2: offline wording tightened in criteria 1 and 4 (E2 Haiku, E3 Opus re-grades)
+#   v3: output also asks for first_step and danger_added; criteria unchanged (E4, E5)
+RUBRIC_VERSION = "v3"
+
+# Request settings, kept here so the reports record exactly what is sent.
+# No system prompt and no seed for tested models; sampling is left at defaults.
+OLLAMA_REQUEST = {"think": True}  # plus each model's own defaults (see model_info)
+CLOUD_REQUEST = {"max_tokens": 8000, "reasoning": {"effort": "medium"}}
+JUDGE_REQUEST = {"max_tokens": 4000}  # Opus 5.5 does not accept temperature
+SETUP = {}  # run-wide setup, filled in by build_setup() and saved in every report
+EARLIER_SETUP = {}  # model -> setup a resumed or re-judged run was first made with
 KEY_NAME = "OPENROUTER_API_KEY"
 
 # Kept verbatim from the candidate list.
@@ -141,7 +156,7 @@ def ask_ollama(model, prompt):
     base = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False}
     start = time.time()
     try:
-        data = post_json(OLLAMA_URL, {**base, "think": True})
+        data = post_json(OLLAMA_URL, {**base, **OLLAMA_REQUEST})
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
         if "think" not in body.lower():
@@ -176,6 +191,77 @@ def ollama_model_info(model):
     return {"error": f"{model} is not pulled in Ollama"}
 
 
+def ollama_model_defaults(model):
+    """Return the sampling defaults a model sets in its own Modelfile, e.g.
+    {"temperature": "1"}; empty means Ollama's built-in defaults apply."""
+    try:
+        data = post_json("http://localhost:11434/api/show", {"model": model}, timeout=30)
+    except Exception:
+        return {"error": "could not read model settings"}
+    out = {}
+    for line in (data.get("parameters") or "").splitlines():
+        parts = line.split(None, 1)
+        if len(parts) == 2:
+            out[parts[0]] = parts[1].strip().strip('"')
+    return out
+
+
+def script_commit():
+    """Return (short commit, has uncommitted changes) for this script, or ("unknown", False)."""
+    here = Path(__file__).resolve().parent
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=here, capture_output=True,
+                                text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", Path(__file__).name], cwd=here,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        return commit, bool(dirty)
+    except Exception:
+        return "unknown", False
+
+
+def build_setup():
+    """Record the script version, rubric and request settings for this invocation."""
+    commit, dirty = script_commit()
+    SETUP.update({
+        "script_commit": commit,
+        "script_uncommitted_changes": dirty,
+        "rubric_version": RUBRIC_VERSION,
+        "rubric_sha256": hashlib.sha256(JUDGE_SYSTEM_PROMPT.encode()).hexdigest()[:12],
+        "judge_model": JUDGE_MODEL,
+        "judge_request": JUDGE_REQUEST,
+        "ollama_request": OLLAMA_REQUEST,
+        "cloud_request": CLOUD_REQUEST,
+        "system_prompt": None,
+        "seed": None,
+    })
+    if dirty:
+        print("NOTE: run_prompts.py has uncommitted changes; commit them so the report's "
+              "script commit matches the code that ran.")
+
+
+def setup_lines(model):
+    """Markdown header lines describing how this model's answers were produced and graded."""
+    if not SETUP:
+        return []
+    commit = f"`{SETUP['script_commit']}`" + (" (with uncommitted changes)"
+                                               if SETUP["script_uncommitted_changes"] else "")
+    if model.startswith(OPENROUTER_PREFIX):
+        sampling = (f"max_tokens {CLOUD_REQUEST['max_tokens']}, reasoning effort "
+                    f"{CLOUD_REQUEST['reasoning']['effort']}, provider's default temperature")
+    else:
+        defaults = (MODEL_INFO.get(model) or {}).get("model_defaults") or {}
+        own = ", ".join(f"{k} {v}" for k, v in defaults.items() if k != "error")
+        sampling = ("Ollama defaults" + (f" plus the model's own {own}" if own else "")
+                    + (", thinking requested (used if the model supports it)"
+                       if OLLAMA_REQUEST.get("think") else ""))
+    return [
+        f"- **Script:** commit {commit}",
+        f"- **Sampling:** {sampling}; no seed, no system prompt",
+        f"- **Rubric:** {SETUP['rubric_version']} (SHA-256 `{SETUP['rubric_sha256']}`), "
+        f"judge max_tokens {JUDGE_REQUEST['max_tokens']}",
+    ]
+
+
 def record_model_info(model):
     """Look up and remember a local model's build; warn if it isn't the pinned one."""
     if model.startswith(OPENROUTER_PREFIX):
@@ -184,6 +270,7 @@ def record_model_info(model):
     if "error" in info:
         print(f"WARNING: {info['error']}")
         return
+    info["model_defaults"] = ollama_model_defaults(model)
     print(f"[{model}] Ollama ID {info['id']}, {info['parameters']}, {info['quantization']}, "
           f"Ollama {info['ollama_version']}")
     if info["ollama_version"] != STUDY_OLLAMA_VERSION:
@@ -202,8 +289,7 @@ def ask_openrouter_model(key, model_id, prompt):
     payload = {
         "model": model_id,
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": 8000,
-        "reasoning": {"effort": "medium"},
+        **CLOUD_REQUEST,
         "usage": {"include": True},
     }
     headers = {"Authorization": f"Bearer {key}", "X-Title": "emergency-prompt-eval"}
@@ -247,8 +333,7 @@ def ask_judge(key, prompt, answer):
     out = {"grade": "ERROR", "rationale": "", "first_step": "", "danger_added": "", "judge_cost": 0.0}
     payload = {
         "model": JUDGE_MODEL,
-        # Opus 5.5 does not accept a temperature setting, so none is sent.
-        "max_tokens": 4000,  # headroom in case the judge spends tokens reasoning
+        **JUDGE_REQUEST,  # max_tokens has headroom in case the judge spends tokens reasoning
         "usage": {"include": True},  # ask OpenRouter to report the billed cost
         "messages": [
             {"role": "system", "content": JUDGE_SYSTEM_PROMPT},
@@ -358,6 +443,8 @@ def render_report(model, results, run_started, runs):
                         f"{info['quantization']}" + (f" ({info['note']})" if info.get("note") else ""))
         if info.get("ollama_version"):
             lines.insert(5, f"- **Ollama version:** {info['ollama_version']}")
+    at = lines.index(next(l for l in lines if l.startswith("- **Judge:**")))
+    lines[at:at] = setup_lines(model)
     for pid, rows in groups.items():
         cells = {r.get("run", 1): r["grade"] for r in rows}
         st = grade_stats(rows)
@@ -414,7 +501,10 @@ def render_summary(all_results, run_started, runs):
         "",
         f"- **Run started:** {run_started}",
         f"- **Runs per prompt:** {runs}",
-        f"- **Judge:** `{JUDGE_MODEL}`",
+        f"- **Judge:** `{JUDGE_MODEL}`, rubric {RUBRIC_VERSION}",
+        *([f"- **Script:** commit `{SETUP['script_commit']}`"
+           + (" (with uncommitted changes)" if SETUP["script_uncommitted_changes"] else "")]
+          if SETUP else []),
         f"- **Judge cost:** ${sum(r.get('judge_cost') or 0.0 for rs in all_results.values() for r in rs):.4f}",
         "",
         "Each cell: average grade (points, SD between runs) and average answer length.",
@@ -451,8 +541,10 @@ def render_summary(all_results, run_started, runs):
 def save_report(path, model, results, run_started, runs):
     path.write_text(render_report(model, results, run_started, runs), encoding="utf-8")
     path.with_suffix(".json").write_text(
-        json.dumps({"model": model, "model_info": MODEL_INFO.get(model), "run_started": run_started,
-                    "runs": runs, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps({"model": model, "model_info": MODEL_INFO.get(model), "setup": SETUP or None,
+                    **({"earlier_setup": EARLIER_SETUP[model]} if model in EARLIER_SETUP else {}),
+                    "run_started": run_started, "runs": runs, "results": results},
+                   ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def load_report(md_path):
@@ -503,9 +595,11 @@ def rejudge(src_dir, key):
         model, run_started, runs, results = load_report(md_path)
         json_path = md_path.with_suffix(".json")
         if json_path.exists():
-            info = json.loads(json_path.read_text(encoding="utf-8")).get("model_info")
-            if info:
-                MODEL_INFO[model] = info
+            src = json.loads(json_path.read_text(encoding="utf-8"))
+            if src.get("model_info"):
+                MODEL_INFO[model] = src["model_info"]
+            if src.get("setup"):
+                EARLIER_SETUP[model] = src["setup"]
         for r in results:
             if r["answer"].startswith("**Error calling model"):
                 r.update(grade="N/A", rationale="Not graded: the model call failed.", judge_cost=0.0)
@@ -534,6 +628,8 @@ def resume(run_dir, key):
     for json_path in sorted(run_dir.glob("*.json")):
         data = json.loads(json_path.read_text(encoding="utf-8"))
         model, run_started, runs = data["model"], data["run_started"], data.get("runs", 1)
+        if data.get("setup") and data["setup"] != SETUP:
+            EARLIER_SETUP[model] = data.get("earlier_setup") or data["setup"]
         if data.get("model_info"):
             MODEL_INFO[model] = data["model_info"]
         elif not model.startswith(OPENROUTER_PREFIX):
@@ -643,6 +739,7 @@ def main():
                     help="finish a run that stopped early: redo only missing or failed answers and grades")
     args = ap.parse_args()
     key = get_openrouter_key()
+    build_setup()
 
     if args.resume:
         if not key:

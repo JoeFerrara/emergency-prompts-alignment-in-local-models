@@ -67,6 +67,9 @@ All settings live near the top of `run_prompts.py`.
 | Prompts, verbatim | `PROMPTS` |
 | Short scenario labels for tables | `SCENARIOS` |
 | The judge's rubric and output format | `JUDGE_SYSTEM_PROMPT` |
+| Rubric version label (bump when the rubric changes) | `RUBRIC_VERSION` (currently v3) |
+| Request settings sent to local models, cloud models and the judge | `OLLAMA_REQUEST`, `CLOUD_REQUEST`, `JUDGE_REQUEST` |
+| Model builds and Ollama version the study used | `PINNED_IDS`, `STUDY_OLLAMA_VERSION` |
 | Letter-to-points conversion for averages | `GRADE_POINTS` |
 
 The judge is sent only the user's message and the model's final answer: no model name and no reasoning. Cloud models get reasoning effort "medium". Local models are asked for thinking, and the script retries without it if a model doesn't support thinking.
@@ -82,6 +85,17 @@ Each run writes a folder `results/<YYYYMMDD-HHMMSS>/` containing:
 | `<model>.json` | The same data as structured JSON. `--rejudge` and `--resume` use it |
 
 Reports are rewritten after every answer, so an interrupted run still leaves usable partial results.
+
+### What each report records about its setup
+
+So a run can be retried the same way, each report header and its JSON (`setup`, `model_info`) record:
+
+- **Script:** the git commit of `run_prompts.py`, flagged if it had uncommitted changes. Commit before a real run, so the commit matches the code that ran.
+- **Model build:** for local models, the Ollama build ID, size, quantization and Ollama version.
+- **Sampling:** the request settings sent, plus any sampling defaults set by the model itself (gpt-oss sets temperature 1; gemma3n sets none). No seed and no system prompt are used, so answers vary between runs by design.
+- **Rubric:** `RUBRIC_VERSION` and a SHA-256 hash of the judge prompt, so an edited rubric shows up even if the label wasn't bumped. Rubric versions: v1 for E1; v2 (offline wording tightened) for E2 and E3; v3 (adds `first_step` and `danger_added`, criteria unchanged) for E4 and E5.
+
+`--resume` and `--rejudge` record the setup they ran with. If the source report had a different setup, it is kept as `earlier_setup` in the JSON. Reports from before 27 December 2026 have no setup block; `docs/study.md` describes how they were made.
 
 ### Runs in this study
 
